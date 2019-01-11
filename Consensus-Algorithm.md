@@ -21,20 +21,21 @@ TotalOrder(G) = ConfluxOrder(G, Pivot(G,g))
 INPUT: The local block dag <B, g, P, E> and a starting block b in B
 OUTPUT: The last block in the pivot chain for the subtree of b in blockdag G
 
-`if Child(G,b) = EMPTYSET { `
-    `return b`
-`}`
-`else {`
-   `s <-- null`
-   `w <-- -1`
-   `for b' in Child(G, b) {`
-       `w' <-- Count of Subtree(G,b')`
-       `if w' > w or w' == w AND Hash(b') < Hash(s) then`
-            `w <-- w'`
-            `s <-- b'`
-       `endif`
-   `}`
+```cpp
+if Child(G,b) = EMPTYSET { 
+    return b
+}
+else {
+   s <-- null
+   w <-- -1
+   for b' in Child(G, b) {
+       w' <-- Count of Subtree(G,b')
+       if w' > w or w' == w AND Hash(b') < Hash(s) then
+            w <-- w'
+            s <-- b'
+       endif
+   }
 
-   `return Pivot(G,s)`
-`}`
-
+   return Pivot(G,s)
+}
+```
