@@ -98,7 +98,7 @@ returns
 
 time_stamp: 0
 ```
-This is because block hash 2 is unseen yet but is the pivot of block 3. One block 2 is inserted, you can get the two results:
+This is because block hash 2 is unseen yet but is the pivot of block 3. Once block 2 is inserted, you can get the two results:
 ```
 curl -d '{"action": "get_dag_block", 
 "hash":"0000000000000000000000000000000000000000000000000000000000000003"}' 
