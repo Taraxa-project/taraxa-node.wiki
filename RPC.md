@@ -31,7 +31,7 @@ Below, we use an DAG as an example to illustrate the usage of rpc commands:
 ```
 ### Insert DAG Block: insert_dag_block
 
-The following example will create a block (`block hash = 1`, `publisher name = F`) that points to genesis block. Assuming server address 192.168.0.13 and RPC port 7777. 
+The following example will create a block (`block hash = 1`, `publisher name = F`) that points to genesis block. Assuming server address 127.0.0.1 and RPC port 7777. 
 ```
 curl -d '{
 "action": "insert_dag_block", 
@@ -39,7 +39,7 @@ curl -d '{
 "hash": "0000000000000000000000000000000000000000000000000000000000000001",
 "publisher":"000000000000000000000000000000000000000000000000000000000000000F",   
 "tips": []}' 
-192.168.0.13:7777
+127.0.0.1:7777
 ```
 Server will return the created block in JSON format:
 ```
@@ -63,7 +63,7 @@ Ex.
 curl -d '{
 "action": "get_dag_block", 
 "hash":"0000000000000000000000000000000000000000000000000000000000000001"}' 
-192.168.0.13:7777
+127.0.0.1:7777
 ```
 returns
 ```
@@ -83,7 +83,7 @@ however, following command,
 curl -d '{
 "action": "get_dag_block", 
 "hash":"0000000000000000000000000000000000000000000000000000000000000003"}' 
-192.168.0.13:7777
+127.0.0.1:7777
 ```
 returns
 ```
@@ -102,7 +102,7 @@ This is because block hash 2 is unseen yet but is the pivot of block 3. Once blo
 ```
 curl -d '{"action": "get_dag_block", 
 "hash":"0000000000000000000000000000000000000000000000000000000000000003"}' 
-192.168.0.13:7777
+127.0.0.1:7777
 ```
 ```
 {
@@ -119,7 +119,7 @@ time_stamp: 1548998053822105
 ```
 curl -d '{"action": "get_dag_block", 
 "hash":"0000000000000000000000000000000000000000000000000000000000000002"}' 
-192.168.0.13:7777
+127.0.0.1:7777
 ```
 ```
 {
@@ -147,7 +147,7 @@ curl -d '{
 "pivot": "0000000000000000000000000000000000000000000000000000000000000004", 
 "hash": "0000000000000000000000000000000000000000000000000000000000000006", "publisher":"000000000000000000000000000000000000000000000000000000000000000F", 
 "tips": ["0000000000000000000000000000000000000000000000000000000000000005"]}' 
-192.168.0.13:7777
+127.0.0.1:7777
 ``` 
 Note: `tips` is array type.
 
@@ -166,7 +166,7 @@ curl -d '{
 "action": "get_dag_block_children", 
 "hash":"0000000000000000000000000000000000000000000000000000000000000002", 
 "stamp":1548998787092532}' 
-192.168.0.13:7777
+127.0.0.1:7777
 ```
 returns block 3 and 4.
 ```
@@ -178,7 +178,7 @@ if `time_stamp = 1548998787092533` (one time unit after)
 "action": "get_dag_block_children", 
 "hash":"0000000000000000000000000000000000000000000000000000000000000002", 
 "stamp":1548998787092533}' 
-192.168.0.13:7777
+127.0.0.1:7777
 ```
 return block 3, 4, 5.
 ```
@@ -198,7 +198,7 @@ curl -d '{
 "action": "get_dag_block_siblings", 
 "hash":"0000000000000000000000000000000000000000000000000000000000000004", 
 "stamp":1548998787092532}' 
-192.168.0.13:7777
+127.0.0.1:7777
 ```
 returns block 3 and 4.
 ```
@@ -216,7 +216,7 @@ curl -d '{
 "action": "get_dag_block_tips", 
 "hash":"0000000000000000000000000000000000000000000000000000000000000001", 
 "stamp":1548998787092532}' 
-192.168.0.13:7777
+127.0.0.1:7777
 ```
 returns 
 ```
