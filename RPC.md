@@ -29,7 +29,7 @@ Below, we use an DAG as an example to illustrate the usage of rpc commands:
 0 - 1 - 2 - 4 --\
             \ 5 -6
 ```
-### Insert DAG Block: insert_dag_block
+## Insert DAG Block: insert_dag_block
 
 The following example will create a block (`block hash = 1`, `publisher name = F`) that points to genesis block. Assuming server address 127.0.0.1 and RPC port 7777. 
 ```
@@ -53,6 +53,13 @@ Server will return the created block in JSON format:
 }
 ```
 Note: the block may not be inserted to DAG immediately if it pivot or tips are missing. Use the following command to check block existence in DAG. 
+
+## Insert DAG Block with Timestamp: insert_stamped_dag_block
+Example: 
+```
+curl -d '{"action": "insert_stamped_dag_block", "pivot": "0000000000000000000000000000000000000000000000000000000000000000", "hash": "0000000000000000000000000000000000000000000000000000000000000001", "publisher":"000000000000000000000000000000000000000000000000000000000000000F","tips": [], "stamp": 1234}' 127.0.0.1:7777
+
+```
 
 ## Get Dag Block: get_dag_block 
 Retrieve block content and its creation timestamp in DAG.  
@@ -131,7 +138,7 @@ curl -d '{"action": "get_dag_block",
     "pub": "000000000000000000000000000000000000000000000000000000000000000F"
 }
 
-time_stamp: 1548998053822044```
+time_stamp: 1548998053822044 
 ```
 
 ## Get Dag Block Children: get_dag_block_children
