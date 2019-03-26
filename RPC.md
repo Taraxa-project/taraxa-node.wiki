@@ -253,6 +253,10 @@ the combined message of the blockhash they are voting for, the type of vote ("pr
 
 ### 2. Sortition calculation (requires signing, hashing, account balance)
 
+Signing and Hashing References:
+* Algorand's modified libsodium version: https://github.com/algorand/libsodium
+* Ilja's work: https://github.com/Taraxa-project/taraxa-tools/tree/master/documentation
+
 Key thing is we need to be able to take the Hash of the signature and get account balance.   Sortition is used to:
  
 (a) *Determine if node is a committee member for particular round and step.*  So when votes are received, they need to be validated to be from a valid committee member 
