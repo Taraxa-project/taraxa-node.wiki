@@ -300,3 +300,21 @@ returns
 19283
 ```
 
+## Place Vote: place_vote
+This method causes a vote to be generated, stored in the vote buffer (from which get_votes method draws) and for the vote to be broadcast around the P2P network.   The account hash is of course the hash of the node's account so it doesn't need to be sent.
+
+Ex. 
+```
+curl -d '{
+"action": "place_vote", 
+"blockhash": "0000000000000000000000000000000000000000000000000000000000000001"
+"type": "cert",
+"period": 1,
+"step": 2}' 
+127.0.0.1:7777
+```
+returns 
+```
+1
+```
+
