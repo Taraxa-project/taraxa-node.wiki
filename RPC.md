@@ -278,7 +278,7 @@ returns
 {"blockhash": "0000000000000000000000000000000000000000000000000000000000000001", "accounthash" : "0000000000000000000000000000000000000000000000000000000000000003", "type" = "propose", period = 1, step = 2}
 ```
 
-## Committee Member Sortition
+## Committee Member Sortition: sortition_calc 
 This method returns necessary information to check if node is a member of a given round or step. 
 
 Returns the account balance weighted hash, ie.  node's balance x Hash(sig(R, period, step)).   Alternatively could return these individually as {hashofsig = 12334, balance = 12456} if you prefer. 
@@ -290,7 +290,7 @@ Note: To reduce RPC calls I think received votes should be filtered by the node 
 Ex. 
 ```
 curl -d '{
-"action": "sortition_result", 
+"action": "sortition_calc", 
 "period": 1,
 "step": 1}' 
 127.0.0.1:7777
