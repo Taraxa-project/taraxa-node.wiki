@@ -278,3 +278,25 @@ returns
 {"blockhash": "0000000000000000000000000000000000000000000000000000000000000001", "accounthash" : "0000000000000000000000000000000000000000000000000000000000000003", "type" = "propose", period = 1, step = 2}
 ```
 
+## Committee Member Sortition
+This method returns necessary information to check if node is a member of a given round or step. 
+
+Returns the account balance weighted hash, ie.  node's balance x Hash(sig(R, period, step)).   Alternatively could return these individually as {hashofsig = 12334, balance = 12456} if you prefer. 
+
+A node is a member if their account balance weighted hash is <= some threshold.
+
+Note: To reduce RPC calls I think received votes should be filtered by the node to make sure they are from valid committee members.  This means the node must know the current threshold.  So either we can hard code that or have an RPC call for that to be set by the python PBFT code. 
+
+Ex. 
+```
+curl -d '{
+"action": "sortition_result", 
+"period": 1,
+"step": 1}' 
+127.0.0.1:7777
+```
+returns 
+```
+19283
+```
+
