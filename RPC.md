@@ -235,3 +235,29 @@ returns
 0000000000000000000000000000000000000000000000000000000000000003
 0000000000000000000000000000000000000000000000000000000000000004
 ```
+
+# PBFT / Algorand RPC Calls (Proposed)
+
+```
+What is handled on the node side:
+1. Broadcast and receipt/buffering of votes
+2. Validation of signature credentials using sortition calculation
+3. Sortition calculation (requires signing, hashing, account balance)
+```
+
+## Get Votes: get_votes
+This method returns all *validated* votes from periods >= period argument supplied. 
+
+Ex. 
+```
+curl -d '{
+"action": "get_votes", 
+"period": 1}' 
+127.0.0.1:7777
+```
+returns 
+```
+{"blockhash": "0000000000000000000000000000000000000000000000000000000000000001", "accounthash" : "0000000000000000000000000000000000000000000000000000000000000001", "type" = "cert", period = 1, step = 2}
+{"blockhash": "0000000000000000000000000000000000000000000000000000000000000001", "accounthash" : "0000000000000000000000000000000000000000000000000000000000000002", "type" = "soft", period = 1, step = 1}
+{"blockhash": "0000000000000000000000000000000000000000000000000000000000000001", "accounthash" : "0000000000000000000000000000000000000000000000000000000000000003", "type" = "propose", period = 1, step = 2}
+```
