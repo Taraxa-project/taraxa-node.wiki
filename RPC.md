@@ -238,12 +238,28 @@ returns
 
 # PBFT / Algorand RPC Calls (Proposed)
 
-```
-What is handled on the node side:
+## What is handled on the node side:
+
 1. Broadcast and receipt/buffering of votes
-2. Validation of signature credentials using sortition calculation
-3. Sortition calculation (requires signing, hashing, account balance)
+
+Vote Definition
 ```
+{ accounthash, sig(blockhash, type, period, step) } 
+
+accounthash = hash of account generating the vote
+signature is signed by account generating the vote, and they sign 
+the combined message of the blockhash they are voting for, the type of vote ("propose", "cert", "soft", "next"), the period and step
+```
+
+2. Sortition calculation (requires signing, hashing, account balance)
+
+Key thing is we need to be able to take the Hash of the signature and get account balance.   Sortition is used to:
+ 
+(a) *Determine if node is a committee member for particular round and step.*  So when votes are received, they need to be validated to be from a valid committee member 
+
+(b) *Select the leader for a round.*   Leader for period p will be the minimum Hash of received valid credentials in period p, step 1.   min H(sig_i(R, "propose", p, 1)).   NOTE: R will be hash of previous round block, or "taraxa" to start.
+
+Reference: https://github.com/Taraxa-project/taraxa-tools/blob/master/documentation/algorand_sortition.py
 
 ## Get Votes: get_votes
 This method returns all *validated* votes from periods >= period argument supplied. 
@@ -261,3 +277,4 @@ returns
 {"blockhash": "0000000000000000000000000000000000000000000000000000000000000001", "accounthash" : "0000000000000000000000000000000000000000000000000000000000000002", "type" = "soft", period = 1, step = 1}
 {"blockhash": "0000000000000000000000000000000000000000000000000000000000000001", "accounthash" : "0000000000000000000000000000000000000000000000000000000000000003", "type" = "propose", period = 1, step = 2}
 ```
+
