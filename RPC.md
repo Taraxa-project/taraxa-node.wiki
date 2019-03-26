@@ -240,7 +240,7 @@ returns
 
 ## What is handled on the node side:
 
-1. Broadcast and receipt/buffering of votes
+### 1. Broadcast and receipt/buffering of votes
 
 Vote Definition
 ```
@@ -251,7 +251,7 @@ signature is signed by account generating the vote, and they sign
 the combined message of the blockhash they are voting for, the type of vote ("propose", "cert", "soft", "next"), the period and step
 ```
 
-2. Sortition calculation (requires signing, hashing, account balance)
+### 2. Sortition calculation (requires signing, hashing, account balance)
 
 Key thing is we need to be able to take the Hash of the signature and get account balance.   Sortition is used to:
  
