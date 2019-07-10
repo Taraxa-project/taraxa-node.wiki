@@ -34,6 +34,7 @@
     std::vector<std::vector<uint>>: list of lists transactions modes
     enum class TrxStatus : uint8_t { invalid, sequential, parallel };
 ```
+
     So far we used full_node.hpp:  std::shared_ptr<TrxSchedule> createMockTrxSchedule(std::shared_ptr<vec_blk_t> blk_order);
     You can use it as reference 
 
