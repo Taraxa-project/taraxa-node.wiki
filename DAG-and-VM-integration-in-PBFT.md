@@ -1,5 +1,5 @@
-1. Propose PBFT pivot block
-   @CCL 1.1 Get the last DAG block hash and put into PBFT pivot block
+## 1. Propose PBFT pivot block
+## @CCL 1.1 Get the last DAG block hash and put into PBFT pivot block
    std::vector<std::string> ghost;
    full_node->getGhostPath(Dag::GENESIS, ghost);
    blk_hash_t dag_block_hash(ghost.back());
