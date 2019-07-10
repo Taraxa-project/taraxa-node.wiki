@@ -1,10 +1,12 @@
 ## 1. Propose PBFT pivot block
-   ## @CCL 1.1 Get the last DAG block hash and put into PBFT pivot block
+   @CCL 1.1 Get the last DAG block hash and put into PBFT pivot block
+'''
    std::vector<std::string> ghost;
    full_node->getGhostPath(Dag::GENESIS, ghost);
    blk_hash_t dag_block_hash(ghost.back());
+'''
 
-2. The PBFT pivot block finalized
+## 2. The PBFT pivot block finalized
    @CCL 2.1 get DAG blocks order:
    FullNode::  std::pair<uint64_t, std::shared_ptr<vec_blk_t>> getDagBlockOrder(blk_hash_t const &anchor);
    2.2 update DAG blocks order array and DAG blocks table
