@@ -9,7 +9,7 @@
 ## 2. The PBFT pivot block finalized
 @CCL 2.1 get DAG blocks order:
 ```
-   FullNode::  std::pair<uint64_t, std::shared_ptr<vec_blk_t>> getDagBlockOrder(blk_hash_t const &anchor);
+   FullNode::std::pair<uint64_t, std::shared_ptr<vec_blk_t>> getDagBlockOrder(blk_hash_t const &anchor);
 ```   
 2.2 update DAG blocks order array and DAG blocks table
 
