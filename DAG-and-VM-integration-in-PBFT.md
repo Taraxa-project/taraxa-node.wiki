@@ -32,4 +32,4 @@
   input: TrxSchedule, include a list of blocks which contain transactions, structure is in pbft_chain.hpp
   output: A list of modified accounts(not all accounts), with pair<addr_t, bal_t>
    So far we used full_node.hpp: bool executeScheduleBlock(ScheduleBlock const& sche_blk, std::unordered_map<addr_t, bal_t>& sortition_account_balance_table);
-   I will modify when you done
+   I will modify PBFT when you done
