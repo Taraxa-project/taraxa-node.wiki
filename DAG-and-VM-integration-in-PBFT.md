@@ -24,14 +24,16 @@
 ```
     Interface:
     std::vector<std::vector<uint>> creatTrxSchedule(std::shared_ptr<std::vector<std::pair<blk_hash_t, vector<bool>>> trx_overlap_table);
+
     Input: 
     blk_hash_t is the DAG block hash
     vector<bool> is the transactions validation list
     For example: trx_overlap_table[0] means the first block, blk_hash_t is the first block hash. If vector<bool> = [false, true] means there are 2 transactions inside the block, the fist trx is invalid and the second trx is valid.
+
     Output:
     std::vector<std::vector<uint>>: list of lists transactions modes
     enum class TrxStatus : uint8_t { invalid, sequential, parallel };
-```
+
     So far we used full_node.hpp:  std::shared_ptr<TrxSchedule> createMockTrxSchedule(std::shared_ptr<vec_blk_t> blk_order);
     You can use it as reference 
 
